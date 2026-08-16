@@ -1,0 +1,32 @@
+{
+ "d_bytes": 1225154,
+ "d_reqs": 28,
+ "d_errors": [],
+ "d_geo": {
+  "top": 6389.0625,
+  "h": 900,
+  "docH": 12000
+ },
+ "d_p0.3_scrollY": 6029,
+ "d_p0.3_bandTopY": 360,
+ "d_p0.45_scrollY": 6299,
+ "d_p0.45_bandTopY": 90,
+ "d_p0.6_scrollY": 6569,
+ "d_p0.6_bandTopY": -180,
+ "d_p0.72_scrollY": 6785,
+ "d_p0.72_bandTopY": -396,
+ "m_bytes": 610949,
+ "m_reqs": 28,
+ "m_errors": [],
+ "m_geo": {
+  "top": 6069.984375,
+  "h": 844,
+  "docH": 12248
+ },
+ "m_p0.45_scrollY": 5986,
+ "m_p0.45_bandTopY": 84,
+ "m_p0.6_scrollY": 6239,
+ "m_p0.6_bandTopY": -169,
+ "m_p0.75_scrollY": 6492,
+ "m_p0.75_bandTopY": -422
+}

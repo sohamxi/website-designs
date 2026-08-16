@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* The day's light (DESIGN.md palette, Forest family) */
+  --color-dawn: #e9e4da;
+  --color-day: #f1eee6;
+  --color-dusk: #2e4438;
+  --color-night: #182b23;
+  --color-ink: #20241f;
+  --color-bone: #ede9dd;
+  --color-kokum: #8a2e3b;
+  --color-kokum-deep: #6e2430;
+  --color-kokum-light: #ecacaa; /* error state on night fields, ≥4.5:1 */
+  --color-amber: #d8a96a;
+
+  --font-display: var(--font-cormorant), serif;
+  --font-sans: var(--font-albert), sans-serif;
+
+  /* Tidal easing: fast start, long soft finish, like a wave arriving */
+  --ease-tide: cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-dawn);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-kokum);
+  color: var(--color-bone);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-kokum);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-amber);
+}
+
+/* Surfacing reveal: hidden state only when motion is wanted AND JS runs.
+   No-JS, reduced-motion, and legacy browsers always see content. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms var(--ease-tide),
+      transform 700ms var(--ease-tide);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slow underline swell for inline links (interaction grammar rule 3) */
+.link-tide {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 600ms var(--ease-tide);
+  padding-bottom: 2px;
+}
+.link-tide:hover,
+.link-tide:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Image exhale on hover (interaction grammar rule 3) */
+.exhale {
+  overflow: hidden;
+}
+.exhale img {
+  transition: transform 900ms var(--ease-tide);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .exhale:hover img {
+    transform: scale(1.03);
+  }
+}
